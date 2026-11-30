@@ -324,44 +324,36 @@
 
   /* ── services grid ────────────────────────────────── */
   .svc-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(3, 1fr);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
   .svc-cell {
     padding: clamp(24px, 3vw, 36px);
     border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    min-height: 220px;
+    min-height: 280px;
     display: flex; flex-direction: column; justify-content: space-between;
     position: relative;
     transition: background 0.2s ease;
   }
   .svc-cell:hover { background: var(--bg-2); }
-  .svc-cell:nth-child(4n) { border-right: 0; }
-  .svc-cell:nth-last-child(-n+4) { border-bottom: 0; }
-  .svc-cell .mono { color: var(--ink-3); }
+  .svc-cell:last-child { border-right: 0; }
+  .svc-cell .mono { color: var(--ink-3); margin-top: 24px; }
   .svc-cell h4 {
-    font-family: var(--display); font-size: 26px; font-weight: 400;
-    margin: 12px 0 8px; line-height: 1.05; letter-spacing: -0.01em;
+    font-family: var(--display); font-size: 32px; font-weight: 400;
+    margin: 16px 0 12px; line-height: 1.05; letter-spacing: -0.01em;
+    max-width: 16ch;
   }
-  .svc-cell p { color: var(--ink-2); font-size: 13.5px; line-height: 1.5; margin: 0; }
+  .svc-cell p { color: var(--ink-2); font-size: 15px; line-height: 1.55; margin: 0; max-width: 42ch; }
   .svc-glyph {
     width: 28px; height: 28px;
     display: flex; align-items: center; justify-content: center;
     color: var(--accent);
   }
-  @media (max-width: 1100px) {
-    .svc-grid { grid-template-columns: repeat(2, 1fr); }
-    .svc-cell:nth-child(4n) { border-right: 1px solid var(--line); }
-    .svc-cell:nth-child(2n) { border-right: 0; }
-    .svc-cell:nth-last-child(-n+4) { border-bottom: 1px solid var(--line); }
-    .svc-cell:nth-last-child(-n+2) { border-bottom: 0; }
-  }
-  @media (max-width: 600px) {
+  @media (max-width: 900px) {
     .svc-grid { grid-template-columns: 1fr; }
-    .svc-cell { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
-    .svc-cell:last-child { border-bottom: 0 !important; }
+    .svc-cell { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
+    .svc-cell:last-child { border-bottom: 0; }
   }
 
   /* ── founder/offer ────────────────────────────────── */
@@ -487,6 +479,38 @@
     .portfolio-grid { grid-template-columns: 1fr; }
   }
 
+  /* ── recent client launches ───────────────────────── */
+  .launch-grid { grid-template-columns: repeat(2, 1fr); }
+  .launch-grid .case-frame { aspect-ratio: 16/10; }
+  .case-img {
+    margin-top: 22px; width: 100%; height: calc(100% - 22px);
+    object-fit: cover; object-position: top center; display: block;
+  }
+  .case-pending {
+    position: absolute; right: 12px; bottom: 10px;
+    color: var(--ink-3); background: var(--bg); padding: 4px 8px;
+    border: 1px solid var(--line-2); z-index: 1;
+  }
+  .case-soon { color: var(--ink-3); }
+  .launch-scores {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .launch-scores > div {
+    padding: 12px 0; display: flex; flex-direction: column; gap: 4px;
+    border-right: 1px dashed var(--line); padding-left: 12px;
+  }
+  .launch-scores > div:first-child { padding-left: 0; }
+  .launch-scores > div:last-child { border-right: 0; }
+  .launch-scores b {
+    font-family: var(--display); font-weight: 400; font-size: 28px;
+    line-height: 1; color: var(--accent);
+  }
+  .launch-scores .mono { color: var(--ink-3); font-size: 10px; }
+  @media (max-width: 640px) {
+    .launch-grid { grid-template-columns: 1fr; }
+  }
+
   /* ── performance ──────────────────────────────────── */
   .perf {
     display: grid; grid-template-columns: 1fr 1fr;
@@ -564,18 +588,6 @@
   @media (max-width: 920px) { .perf { grid-template-columns: 1fr; } }
 
   /* ── pricing ──────────────────────────────────────── */
-  .price-toggle {
-    display: inline-flex; gap: 0; padding: 4px;
-    background: var(--bg-2); border: 1px solid var(--line);
-    margin-top: 24px;
-  }
-  .price-toggle button {
-    background: transparent; border: 0; color: var(--ink-2);
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em;
-    text-transform: uppercase; padding: 8px 14px; cursor: default;
-  }
-  .price-toggle button.on { background: var(--accent); color: var(--accent-ink); }
-
   .pricing-grid {
     display: grid; grid-template-columns: repeat(3, 1fr);
     gap: 1px; background: var(--line);
@@ -609,6 +621,10 @@
     line-height: 1; letter-spacing: -0.025em;
   }
   .tier-price .per { color: var(--ink-3); font-size: 14px; }
+  .tier-recur {
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em;
+    color: var(--accent);
+  }
   .tier-feats {
     list-style: none; padding: 0; margin: 28px 0 0;
     display: flex; flex-direction: column; gap: 10px;
