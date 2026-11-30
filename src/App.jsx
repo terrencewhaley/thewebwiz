@@ -10,6 +10,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/ {
 
 const NAV = [
   { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
@@ -18,43 +19,48 @@ const NAV = [
 const SERVICES = [
   {
     num: "01",
-    title: "Custom websites",
-    desc: "Marketing sites designed and built around your business. No templates, no bloat.",
+    glyph: "code",
+    title: "Custom high-speed websites & web apps",
+    desc: "React and Next.js builds engineered to turn local traffic into calls, bookings, and sales. Hand-coded, no templates, no WordPress bloat.",
   },
   {
     num: "02",
-    title: "AI chatbots",
-    desc: "A website assistant trained on your business that answers questions and books leads around the clock.",
+    glyph: "chat",
+    title: "24/7 AI receptionist & lead qualification",
+    desc: "Custom chat and SMS booking assistants trained on your services, synced to your calendar and CRM. They answer questions, qualify leads, and book appointments while you're closed.",
   },
   {
     num: "03",
-    title: "Shopify storefronts",
-    desc: "Custom themes, integrated apps, and Shopify CMS your operators can actually use.",
+    glyph: "cart",
+    title: "Custom e-commerce storefronts",
+    desc: "Fast, conversion-focused Shopify builds with custom themes and a store your team can actually run.",
+  },
+];
+
+// Recent client launches — fill these in as each build goes live.
+// image:  path to a screenshot in /public (e.g. "/launches/client-a.png"), or "" for the placeholder
+// url:    live site link, or "" to show the launch window instead
+// scores: Lighthouse mobile scores { perf, a11y, bp, seo }, or null to show dashes
+const CLIENT_LAUNCHES = [
+  {
+    client: "Client launch 01",
+    sector: "Industry · City, ST",
+    service: "Growth + AI Agent",
+    desc: "Full case study, live link, and Lighthouse report publish here at launch.",
+    launch: "Q1 2027",
+    url: "",
+    image: "",
+    scores: null,
   },
   {
-    num: "04",
-    title: "Local SEO",
-    desc: "On-page, technical, and local-pack work that gets you found where it counts.",
-  },
-  {
-    num: "05",
-    title: "Google & Meta ads",
-    desc: "Campaigns built and managed by people who care about CAC, not vanity metrics.",
-  },
-  {
-    num: "06",
-    title: "Brand identity",
-    desc: "Wordmarks, type systems, and design tokens that travel from web into print.",
-  },
-  {
-    num: "07",
-    title: "Edits & retainers",
-    desc: "Unlimited small changes on a flat monthly. Reply to a Slack message, see it ship.",
-  },
-  {
-    num: "08",
-    title: "AI automation",
-    desc: "Automated lead follow-up, intake forms, and admin workflows that save your team hours every week.",
+    client: "Client launch 02",
+    sector: "Industry · City, ST",
+    service: "Starter Site",
+    desc: "Full case study, live link, and Lighthouse report publish here at launch.",
+    launch: "Q1 2027",
+    url: "",
+    image: "",
+    scores: null,
   },
 ];
 
@@ -72,48 +78,11 @@ const TRIO = [
   {
     num: "03",
     title: "Sub-second loads",
-    desc: "Most sites we ship hit 100 on Lighthouse. The rest are 95+ and we're iterating. Speed is a feature.",
+    desc: "Every site we ship is tuned to score 99–100 on Lighthouse before launch. Speed is a feature.",
   },
 ];
 
-const PORTFOLIO = [
-  {
-    name: "Valley Construction Supply",
-    sector: "Building Materials · Seattle, WA",
-    desc: "Catalog-driven site for a 35-year construction supplier. Inventory feeds, quote requests, and a trade-account portal.",
-    year: "2025",
-  },
-  {
-    name: "Dr. Victoria Chan",
-    sector: "Naturopathic Medicine · CA",
-    desc: "A custom design for a holistic mental-health practice. Booking integration, client intake forms, blog CMS.",
-    year: "2025",
-  },
-  {
-    name: "Casablanca Bakery",
-    sector: "Restaurant · Multilingual",
-    desc: "Editable menu, custom CMS, and an English/Spanish toggle. Ships in under 800ms on 4G.",
-    year: "2024",
-  },
-  {
-    name: "Northbound Outfitters",
-    sector: "Outdoor Retail · Bozeman, MT",
-    desc: "Shopify rebuild with a custom theme, lookbook editor, and trip-planner integration.",
-    year: "2024",
-  },
-  {
-    name: "Studio Fern",
-    sector: "Architecture · NYC",
-    desc: "Editorial portfolio with a project archive, press wall, and a hidden ops dashboard for the studio.",
-    year: "2024",
-  },
-  {
-    name: "Harbor & Pine CPAs",
-    sector: "Accounting · Los Angeles, CA",
-    desc: "Lead-gen site with a tax-deadline calculator, document upload portal, and a client login.",
-    year: "2023",
-  },
-];
+const SLA = "Same-business-day response (Mon–Fri) & 24/7 automated uptime monitoring.";
 
 const TESTIMONIALS = [
   {
@@ -150,23 +119,23 @@ const FAQ = [
   },
   {
     q: "Do you handle hosting?",
-    a: "Yes — we host on a CDN-backed static infrastructure. $25/mo flat. Includes SSL, daily backups, and a 99.99% uptime guarantee. You can also self-host; we'll hand you a deploy-ready repo.",
+    a: "Yes. Managed cloud hosting is included in every retainer, along with SSL, security monitoring, and 24/7 automated uptime monitoring. Prefer to self-host? We'll hand you a deploy-ready repo.",
   },
   {
     q: "What about edits after launch?",
-    a: "Two options. Pay $100/page for ad-hoc edits, or add the +$50/mo unlimited edits retainer and get same-day turnaround on small changes via Slack or email.",
+    a: "The Starter retainer includes up to 2 hours a month of content and design updates. Growth + AI Agent clients get priority updates. Send changes by email or text and we respond the same business day (Mon–Fri). Bigger work beyond that is quoted up front.",
   },
   {
     q: "Can I see real performance scores?",
-    a: "Every site we build is engineered for a 95+ Lighthouse mobile score before launch, with most landing at a perfect 100. We'll show you the live PageSpeed report for your own site before we hand it off.",
+    a: "Every site we build is tuned for a 99–100 Lighthouse score across Performance, Accessibility, Best Practices, and SEO before launch. We'll show you the live PageSpeed report for your own site before we hand it off.",
   },
   {
     q: "Do you take equity or revenue share?",
-    a: "No. We work flat-rate or monthly. Aligned incentives are good — but we keep the engagement clean so we can focus on shipping the best site we know how.",
+    a: "No. Every engagement is a one-time setup fee plus a monthly retainer. Clean terms let us focus on shipping the best site we know how.",
   },
   {
     q: "What can AI actually do for my business?",
-    a: "A chatbot on your site that answers common questions and books appointments 24/7, even when you're closed. Automated follow-up that texts or emails a lead the moment they fill out a form, instead of hours later. And simple automations for intake forms and admin work that save your team real time every week. We'll help you figure out which of these is worth it for your business before we build anything.",
+    a: "An AI receptionist trained on your services answers questions by chat or SMS, qualifies leads, and books appointments straight into your calendar and CRM, even when you're closed. A lead that would have waited until morning gets a reply in seconds. We tune its prompts every month based on real conversations, and we'll tell you honestly whether it's worth it for your business before we build anything.",
   },
 ];
 
@@ -198,72 +167,18 @@ function Reveal({ children, delay = 0, as: Tag = "div", ...rest }) {
   );
 }
 
-function Counter({ to, suffix = "", duration = 1400 }) {
-  const ref = useRef(null);
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!ref.current) return;
-    let started = false;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting && !started) {
-            started = true;
-            const t0 = performance.now();
-            const tick = (now) => {
-              const p = Math.min(1, (now - t0) / duration);
-              const eased = 1 - Math.pow(1 - p, 3);
-              setV(Math.round(to * eased));
-              if (p < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-          }
-        });
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, [to, duration]);
-  return (
-    <span ref={ref}>
-      {v}
-      {suffix}
-    </span>
-  );
-}
-
+// Scores are rendered at their final values — no count-up from 0, so a
+// paused, throttled, or screenshotted page can never show a half-way number.
 function GaugeRing({ value, size = 64 }) {
   const r = 26,
     c = 2 * Math.PI * r;
-  const ref = useRef(null);
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!ref.current) return;
-    let started = false;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting && !started) {
-            started = true;
-            const t0 = performance.now();
-            const tick = (now) => {
-              const p = Math.min(1, (now - t0) / 1400);
-              const eased = 1 - Math.pow(1 - p, 3);
-              setV(value * eased);
-              if (p < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-          }
-        });
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, [value]);
   return (
-    <div className="gauge-ring" ref={ref} style={{ width: size, height: size }}>
+    <div
+      className="gauge-ring"
+      style={{ width: size, height: size }}
+      role="img"
+      aria-label={`${value} out of 100`}
+    >
       <svg width={size} height={size} viewBox="0 0 64 64">
         <circle
           cx="32"
@@ -281,11 +196,11 @@ function GaugeRing({ value, size = 64 }) {
           strokeWidth="3"
           fill="none"
           strokeDasharray={c}
-          strokeDashoffset={c * (1 - v / 100)}
+          strokeDashoffset={c * (1 - value / 100)}
           strokeLinecap="round"
         />
       </svg>
-      <div className="num">{Math.round(v)}</div>
+      <div className="num">{value}</div>
     </div>
   );
 }
@@ -376,17 +291,6 @@ function Glyph({ kind }) {
   );
 }
 
-const SVC_GLYPHS = [
-  "code",
-  "chat",
-  "cart",
-  "seo",
-  "ads",
-  "brand",
-  "wrench",
-  "flow",
-];
-
 // ── sections ───────────────────────────────────────────────────
 
 function Nav() {
@@ -468,11 +372,11 @@ function Marquee() {
   const items = [
     "Custom design",
     "Sub-second loads",
-    "AI chatbots",
-    "Lead automation",
-    "Local SEO",
+    "AI receptionists",
+    "Lead qualification",
+    "Shopify storefronts",
     "Built in the USA",
-    "Unlimited edits",
+    "React & Next.js",
     "Mobile-first",
   ];
   const all = [...items, ...items];
@@ -532,20 +436,20 @@ function Services() {
         </div>
         <div>
           <h2 className="section-title">
-            Websites, growth, <em>and AI.</em>
+            Three things, <em>done properly.</em>
           </h2>
           <p className="section-lede">
-            Design, development, SEO, ads, and AI tools under one roof. Pick
-            what you need.
+            No ad management, no logo packages, no filler. A short list of
+            services means every build gets real engineering time.
           </p>
         </div>
       </div>
       <div className="svc-grid">
-        {SERVICES.map((s, i) => (
+        {SERVICES.map((s) => (
           <div key={s.num} className="svc-cell">
             <div>
               <div className="svc-glyph">
-                <Glyph kind={SVC_GLYPHS[i]} />
+                <Glyph kind={s.glyph} />
               </div>
               <h4>{s.title}</h4>
               <p>{s.desc}</p>
@@ -567,12 +471,13 @@ function Offer() {
         </div>
         <div>
           <h2 className="section-title">
-            Sites starting at <em>$0 down,</em> $175/mo.
+            Sites from <em>$1,500 setup,</em> $195/mo.
           </h2>
           <p className="section-lede">
-            A 12-month engagement that includes design, development, hosting,
-            unlimited edits, 24/7 support, and lifetime updates. Zero up-front.
-            Cancel any time after year one.
+            A one-time setup fee covers design and engineering. A monthly
+            retainer keeps your site hosted, secured, monitored, and updated.
+            We take on a small number of clients at a time, so every build gets
+            hands-on engineering instead of an account manager.
           </p>
         </div>
       </div>
@@ -595,9 +500,9 @@ function Offer() {
               </p>
             </div>
             <div>
-              <h5>100 PageSpeed</h5>
+              <h5>99–100 Lighthouse</h5>
               <p>
-                We engineer for perfect Lighthouse scores from the first commit.
+                We engineer for top Lighthouse scores from the first commit.
                 Fast loads compound into more traffic and more conversions.
               </p>
             </div>
@@ -618,15 +523,16 @@ function Offer() {
             <div>
               <h5>Real human support</h5>
               <p>
-                You text the studio lead directly. No ticket portal, no offshore
-                call center. Same-day responses, every day.
+                You text the engineer who built your site. No ticket portal, no
+                offshore call center. {SLA}
               </p>
             </div>
             <div>
-              <h5>SEO done right</h5>
+              <h5>Technical SEO built in</h5>
               <p>
-                No snake oil. We explain exactly how SEO works, what we'll do
-                for you, and how to measure it. Monthly reports, no fluff.
+                Clean markup, structured data, and Core Web Vitals baked into
+                every build. That's the foundation search engines reward, with
+                no snake oil.
               </p>
             </div>
           </div>
@@ -641,42 +547,76 @@ function Offer() {
   );
 }
 
-function Portfolio() {
+const SCORE_LABELS = [
+  ["perf", "Perf"],
+  ["a11y", "A11y"],
+  ["bp", "Best"],
+  ["seo", "SEO"],
+];
+
+function Launches() {
   return (
     <section className="section" id="work">
       <div className="section-head">
         <div className="section-eyebrow">
-          <span className="num">[04]</span> Selected work
+          <span className="num">[04]</span> Recent work
         </div>
         <div>
           <h2 className="section-title">
-            Built for <em>every industry you can think of.</em>
+            Recent client <em>launches.</em>
           </h2>
           <p className="section-lede">
-            Home services, restaurants, consulting, healthcare, retail,
-            accounting. Real businesses with real customers.
+            Real builds for real businesses, each shipped with its live
+            Lighthouse report. Nothing staged, nothing mocked up.
           </p>
         </div>
       </div>
-      <div className="portfolio-grid">
-        {PORTFOLIO.map((p, i) => (
-          <div key={p.name} className="case">
+      <div className="portfolio-grid launch-grid">
+        {CLIENT_LAUNCHES.map((p, i) => (
+          <div key={i} className="case">
             <div className="case-frame">
               <div className="browser-bar">
                 <span />
                 <span />
                 <span />
               </div>
-              <div className="case-thumb" />
+              {p.image ? (
+                <img
+                  className="case-img"
+                  src={p.image}
+                  alt={`${p.client} website`}
+                  loading="lazy"
+                />
+              ) : (
+                <div className="case-thumb">
+                  <span className="case-pending mono">
+                    Screenshot at launch
+                  </span>
+                </div>
+              )}
             </div>
             <div className="case-meta">
               <span className="mono">
-                [ {String(i + 1).padStart(2, "0")} / {p.year} ]
+                [ {String(i + 1).padStart(2, "0")} / {p.service} ]
               </span>
-              <a href="#">Visit ↗</a>
+              {p.url ? (
+                <a href={p.url} target="_blank" rel="noopener noreferrer">
+                  Visit live site ↗
+                </a>
+              ) : (
+                <span className="mono case-soon">Launching {p.launch}</span>
+              )}
             </div>
-            <h4>{p.name}</h4>
+            <h4>{p.client}</h4>
             <p>{p.desc}</p>
+            <div className="launch-scores">
+              {SCORE_LABELS.map(([k, l]) => (
+                <div key={k}>
+                  <b>{p.scores ? p.scores[k] : "—"}</b>
+                  <span className="mono">{l}</span>
+                </div>
+              ))}
+            </div>
             <div className="mono" style={{ color: "var(--ink-3)" }}>
               {p.sector}
             </div>
@@ -691,8 +631,8 @@ function Performance() {
   const [tab, setTab] = useState("mobile");
   const scores =
     tab === "mobile"
-      ? { perf: 100, a11y: 100, bp: 100, seo: 100 }
-      : { perf: 100, a11y: 98, bp: 100, seo: 100 };
+      ? { perf: 99, a11y: 100, bp: 100, seo: 100 }
+      : { perf: 100, a11y: 100, bp: 100, seo: 100 };
   const metrics =
     tab === "mobile"
       ? [
@@ -713,7 +653,7 @@ function Performance() {
     <section className="section" id="performance">
       <div className="section-head">
         <div className="section-eyebrow">
-          <span className="num">[04]</span> Performance
+          <span className="num">[05]</span> Performance
         </div>
         <div>
           <h2 className="section-title">
@@ -730,15 +670,12 @@ function Performance() {
           <div className="perf-stats">
             <div className="stat">
               <div className="stat-num">
-                <Counter to={100} />
-                <span className="unit">%</span>
+                100<span className="unit">%</span>
               </div>
               <div className="stat-label mono">Satisfaction guaranteed</div>
             </div>
             <div className="stat">
-              <div className="stat-num">
-                <Counter to={100} />
-              </div>
+              <div className="stat-num">99–100</div>
               <div className="stat-label mono">PageSpeed scores</div>
             </div>
           </div>
@@ -811,131 +748,75 @@ function Performance() {
   );
 }
 
+const TIERS = [
+  {
+    name: "Starter Site",
+    sub: "Custom 3–5 page website",
+    amt: "$1,500",
+    per: "setup",
+    recur: "+ $195/mo",
+    feat: [
+      "Custom 3–5 page site, hand-coded",
+      "Managed cloud hosting & SSL",
+      "Security & 24/7 uptime monitoring",
+      "Up to 2 hrs/mo of content & design updates",
+      "Same-business-day response (Mon–Fri)",
+    ],
+    off: ["AI lead-capture agent"],
+    cta: "Choose Starter",
+  },
+  {
+    name: "Growth + AI Agent",
+    sub: "Website + 24/7 AI receptionist",
+    amt: "$2,800",
+    per: "setup",
+    recur: "+ $450/mo",
+    feat: [
+      "Full custom website",
+      "Custom AI chat & SMS lead-capture agent",
+      "Appointment booking, synced to your calendar & CRM",
+      "Monthly prompt tuning",
+      "Priority updates",
+      "Everything in Starter's retainer",
+    ],
+    off: [],
+    featured: true,
+    cta: "Choose Growth",
+  },
+  {
+    name: "Custom Web App / E-Commerce",
+    sub: "Scoped per project",
+    amt: "$4,500+",
+    per: "starting",
+    recur: "Retainer scoped per project",
+    feat: [
+      "Tailored React / Node web applications",
+      "Custom workflows & integrations",
+      "Conversion-focused Shopify builds",
+      "Fixed quote & timeline before we start",
+    ],
+    off: [],
+    cta: "Scope a project",
+  },
+];
+
 function Pricing() {
-  const [mode, setMode] = useState("monthly");
-  const tiers =
-    mode === "monthly"
-      ? [
-          {
-            name: "Starter",
-            sub: "5-page small business site",
-            amt: "$175",
-            per: "/mo · 12 mo min",
-            feat: [
-              "Design & development",
-              "Hosting included",
-              "+$50/mo unlimited edits",
-              "+$250 add a blog",
-              "Lifetime updates",
-            ],
-            off: ["Bespoke integrations", "E-commerce"],
-          },
-          {
-            name: "Growth",
-            sub: "Custom build with CMS",
-            amt: "$295",
-            per: "/mo · 12 mo min",
-            feat: [
-              "Everything in Starter",
-              "Custom CMS",
-              "Unlimited edits included",
-              "Blog & newsletter",
-              "24/7 support",
-              "SEO setup",
-            ],
-            off: ["E-commerce"],
-            featured: true,
-          },
-          {
-            name: "Commerce",
-            sub: "Custom Shopify storefront",
-            amt: "$8k",
-            per: "starting · then $295/mo",
-            feat: [
-              "Custom Shopify theme",
-              "Configure all apps",
-              "Integrated shipping",
-              "Multi-currency",
-              "+$50/mo unlimited edits",
-              "24/7 support",
-            ],
-            off: [],
-          },
-        ]
-      : [
-          {
-            name: "Starter",
-            sub: "5-page small business site",
-            amt: "$3,800",
-            per: "+ $25/mo hosting",
-            feat: [
-              "Design & development",
-              "$25/mo hosting",
-              "$100/page after 5",
-              "+$50/mo unlimited edits",
-              "+$250 add a blog",
-            ],
-            off: ["24/7 support", "Lifetime updates"],
-          },
-          {
-            name: "Growth",
-            sub: "Custom build with CMS",
-            amt: "$6,500",
-            per: "+ $25/mo hosting",
-            feat: [
-              "Everything in Starter",
-              "Custom CMS",
-              "Unlimited edits add-on",
-              "Blog & newsletter",
-              "Priority support",
-            ],
-            off: ["24/7 support"],
-            featured: true,
-          },
-          {
-            name: "Commerce",
-            sub: "Custom Shopify storefront",
-            amt: "$12k",
-            per: "starting",
-            feat: [
-              "Custom Shopify theme",
-              "Configure all apps",
-              "Integrated shipping",
-              "Multi-currency",
-              "+$50/mo unlimited edits",
-            ],
-            off: ["24/7 support"],
-          },
-        ];
+  const tiers = TIERS;
   return (
     <section className="section" id="pricing">
       <div className="section-head">
         <div className="section-eyebrow">
-          <span className="num">[05]</span> Pricing
+          <span className="num">[06]</span> Pricing
         </div>
         <div>
           <h2 className="section-title">
-            Packages for <em>every budget.</em>
+            Setup once, <em>supported monthly.</em>
           </h2>
           <p className="section-lede">
-            Two ways to pay: a flat monthly subscription with everything bundled
-            in, or a one-time lump sum with hosting on the side. Same site
-            either way.
+            A one-time setup fee for the build, then a monthly retainer for
+            hosting, monitoring, and hands-on updates. No surprise invoices.
+            {" "}{SLA}
           </p>
-          <div className="price-toggle">
-            <button
-              className={mode === "monthly" ? "on" : ""}
-              onClick={() => setMode("monthly")}
-            >
-              Monthly
-            </button>
-            <button
-              className={mode === "lump" ? "on" : ""}
-              onClick={() => setMode("lump")}
-            >
-              Lump sum
-            </button>
-          </div>
         </div>
       </div>
       <div className="pricing-grid">
@@ -947,6 +828,7 @@ function Pricing() {
               <span className="amt">{t.amt}</span>
               <span className="per">{t.per}</span>
             </div>
+            <div className="tier-recur">{t.recur}</div>
             <ul className="tier-feats">
               {t.feat.map((f) => (
                 <li key={f}>{f}</li>
@@ -962,7 +844,7 @@ function Pricing() {
                 href="#contact"
                 className={t.featured ? "btn-primary" : "btn-ghost"}
               >
-                Choose {t.name} <span className="btn-arrow">→</span>
+                {t.cta} <span className="btn-arrow">→</span>
               </a>
             </div>
           </div>
@@ -1030,13 +912,14 @@ function FaqSection() {
       <div className="faq">
         <div>
           <div className="section-eyebrow" style={{ marginBottom: 24 }}>
-            <span className="num">[06]</span> FAQ
+            <span className="num">[07]</span> FAQ
           </div>
           <h2 className="section-title">
             Common <em>questions.</em>
           </h2>
           <p className="section-lede">
-            If yours isn't here, just ask — we reply same-day.
+            If yours isn't here, just ask. We respond the same business day
+            (Mon–Fri).
           </p>
         </div>
         <div className="faq-list">
@@ -1110,8 +993,8 @@ function Contact() {
             Got it. <em>Talk soon.</em>
           </h2>
           <p>
-            Your message is in. Expect a reply from the studio within a few
-            hours, often less.
+            Your message is in. Expect a reply the same business day
+            (Mon–Fri).
           </p>
         </div>
         <div className="form-success">
@@ -1128,7 +1011,7 @@ function Contact() {
         </h2>
         <p>
           Tell us about the project. We'll come back with a fixed quote, a
-          timeline, and a date we can ship — usually within 24 hours.
+          timeline, and a date we can ship, usually within one business day.
         </p>
         <div className="contact-meta">
           <div className="item">
@@ -1185,11 +1068,10 @@ function Contact() {
               onChange={(e) => set("budget", e.target.value)}
             >
               <option value="">Select range</option>
-              <option>Under $5k</option>
-              <option>$5–10k</option>
-              <option>$10–25k</option>
-              <option>$25k+</option>
-              <option>Monthly subscription</option>
+              <option>Starter Site ($1,500 + $195/mo)</option>
+              <option>Growth + AI Agent ($2,800 + $450/mo)</option>
+              <option>Custom web app / e-commerce ($4,500+)</option>
+              <option>Not sure yet</option>
             </select>
           </div>
         </div>
@@ -1209,7 +1091,7 @@ function Contact() {
         )}
         <div className="form-foot">
           <span className="mono" style={{ color: "var(--ink-3)" }}>
-            We reply same day.
+            Same-business-day response (Mon–Fri).
           </span>
           <button
             type="submit"
@@ -1258,16 +1140,13 @@ function Footer() {
           <h6>Services</h6>
           <ul>
             <li>
-              <a href="#services">Custom websites</a>
+              <a href="#services">Websites &amp; web apps</a>
             </li>
             <li>
-              <a href="#services">E-commerce</a>
+              <a href="#services">AI receptionists</a>
             </li>
             <li>
-              <a href="#services">SEO</a>
-            </li>
-            <li>
-              <a href="#services">AI chatbots &amp; automation</a>
+              <a href="#services">E-commerce storefronts</a>
             </li>
           </ul>
         </div>
@@ -1355,7 +1234,7 @@ function App() {
       <WhatWeDo />
       <Services />
       <Offer />
-      {/* Portfolio hidden until we have real shipped sites to show */}
+      <Launches />
       <Performance />
       <Pricing />
       {/* Quotes hidden until we have real client testimonials */}
